@@ -1,4 +1,5 @@
 ﻿import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import { profile } from '@/data/portfolio';
 import { personStructuredData, siteDescription, siteTitle, siteUrl } from '@/lib/site-metadata';
 import './globals.css';
@@ -27,5 +28,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <script dangerouslySetInnerHTML={{ __html: `try{const t=localStorage.getItem('rifky-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}try{if(sessionStorage.getItem('rifky-intro')==='seen')document.documentElement.dataset.intro='seen'}catch{}` }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personStructuredData).replace(/</g, '\\u003c') }} />
     {children}
+    <Analytics />
   </body></html>;
 }
