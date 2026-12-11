@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, Github, ChevronDown, HeartHandshake, Droplets, Sprout, PencilRuler, Wallet, CalendarDays, ChartColumn } from 'lucide-react';
+import { HeartPulse, Stethoscope } from 'lucide-react';
 import { projects, type Project } from '@/data/portfolio';
 import { ProjectMedia } from './project-media';
 import { usePhoneView } from '@/components/ui/use-phone-view';
@@ -11,6 +12,21 @@ const copyItem = { hidden: { opacity: 0, y: 6 }, visible: { opacity: 1, y: 0, tr
 const immediateReveal = { hidden: { opacity: 1, x: 0, y: 0, scale: 1 }, visible: { opacity: 1, x: 0, y: 0, scale: 1, transition: { duration: 0 } } };
 
 function ProjectArtwork({ visual }: { visual: Project['visual'] }) {
+  if (visual === 'medicare') {
+    return <div className="project-art art-medicare" role="img" aria-label="Concept Artwork showing a phone with medical icons and sample appointment cards">
+      <div className="art-grid" />
+      <div className="water-phone medicare-phone" aria-hidden="true">
+        <div className="phone-notch" />
+        <div className="medicare-art-header"><HeartPulse size={22} /><strong>MediCare</strong></div>
+        <div className="medicare-art-appointments">
+          <span>Appointments</span>
+          <div><CalendarDays size={16} /><div><strong>Consultation</strong><small>Tue · 10:30 AM</small></div></div>
+          <div><Stethoscope size={16} /><div><strong>Follow-up</strong><small>Fri · 2:00 PM</small></div></div>
+        </div>
+      </div>
+      <div className="art-caption" aria-hidden="true"><span>ANDROID / HEALTHCARE</span><span>Concept Artwork</span></div>
+    </div>;
+  }
   if (visual === 'finance') {
     return <div className="project-art art-finance" aria-hidden="true">
       <div className="art-grid" />
@@ -51,6 +67,9 @@ export default function ProjectShowcase({ availableMedia }: { availableMedia: st
       <div id={`project-detail-${index}`} className="project-detail-region"><AnimatePresence initial={false}>{open === index && <motion.div className="project-detail-motion" initial={reduced ? false : { height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduced ? 0 : .35, ease: [.22, 1, .36, 1] }}>
         <div className="glass glass-medium project-details">{[['Overview', project.description ?? project.subtitle], ['My contribution', project.contribution], ['Problem', project.problem], ['Approach', project.solution], ['Outcome', project.outcome]].map(([label, copy]) => <div key={label}><h4>{label}</h4><p>{copy}</p></div>)}{project.features && <div className="project-detail-features"><h4>Key features</h4>
           <ul>{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+        </div>}{project.type && <div><h4>Project type</h4><p>{project.type}</p></div>}{project.intendedScope && <div className="project-detail-features">
+          <h4>Intended scope</h4>
+          <ul>{project.intendedScope.map(item => <li key={item}>{item}</li>)}</ul>
         </div>}<div className="project-detail-stack"><h4>Technologies</h4><p>{project.technologies.join(' · ')}</p></div>{project.url && <a href={project.url} target="_blank" rel="noopener noreferrer" className="text-link">View Project on GitHub<ArrowUpRight size={15} /></a>}</div>
       </motion.div>}</AnimatePresence></div>
     </motion.article>

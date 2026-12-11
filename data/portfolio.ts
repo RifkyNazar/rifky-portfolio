@@ -16,9 +16,11 @@ export const navigation = ['Home', 'About', 'Experience', 'Projects', 'Skills', 
 export type Project = {
   title: string; subtitle: string; category: string; problem: string; solution: string;
   contribution: string; outcome: string; technologies: string[]; url?: string;
-  visual: 'jws' | 'drawing' | 'water' | 'digits' | 'plant' | 'finance';
+  visual: 'jws' | 'drawing' | 'water' | 'digits' | 'plant' | 'finance' | 'medicare';
+  type?: string;
   description?: string;
   features?: string[];
+  intendedScope?: string[];
   media?: ProjectMediaData;
 };
 export type ProjectMediaData = {
@@ -46,6 +48,32 @@ export const financeProject = {
     'Personalized User Records',
   ],
   visual: 'finance',
+} satisfies Project;
+
+export const medicareProject = {
+  title: 'MediCare',
+  subtitle: 'Healthcare & Appointment Management System',
+  category: 'HEALTHCARE & MOBILE APPLICATION DEVELOPMENT',
+  type: 'Native Android Application',
+  problem: 'Finding a healthcare professional and arranging an appointment can involve several separate steps.',
+  solution: 'A native Android healthcare application designed to simplify doctor discovery, appointment scheduling, and patient management through an intuitive mobile interface.',
+  description: 'MediCare is designed to connect patients with healthcare professionals and simplify appointment booking. Its intended scope covers doctor discovery, scheduling, patient management, and role-based healthcare services.',
+  contribution: 'Native Android development with Java and XML layouts using an MVVM structure.',
+  outcome: 'The current prototype displays medical specialty categories loaded from Firebase Realtime Database.',
+  technologies: ['Java', 'Android SDK', 'XML', 'Firebase Realtime Database', 'MVVM', 'Git'],
+  intendedScope: [
+    'User Registration & Authentication',
+    'Doctor Discovery & Search',
+    'Doctor Profiles',
+    'Appointment Booking & Scheduling',
+    'Patient Dashboard',
+    'Doctor Dashboard',
+    'Administrator Portal',
+    'Appointment History',
+    'Role-Based Access Management',
+  ],
+  url: 'https://github.com/RifkyNazar/medicare-appointment-app',
+  visual: 'medicare',
 } satisfies Project;
 
 export const projects: Project[] = [
@@ -98,6 +126,7 @@ export const projects: Project[] = [
     outcome: 'An exploration of computer vision for observing plant characteristics.', technologies: ['Computer Vision', 'Edge detection', 'Image dimensions', 'Image analysis'], visual: 'plant',
   },
   financeProject,
+  medicareProject,
 ];
 export const skills: Record<string, string[]> = {
   'Programming Languages': ['JavaScript', 'TypeScript', 'Python', 'Java', 'SQL', 'C++17'],

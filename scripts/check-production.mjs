@@ -17,6 +17,9 @@ assert.ok(html.includes('https://github.com/RifkyNazar/janaza-welfare-society.gi
 assert.ok(html.includes('https://github.com/ridhurshan/tata-vision.git'));
 assert.ok(html.includes('https://github.com/RifkyNazar/Daily-Water-Intake-Logger.git'));
 assert.ok(html.includes('https://github.com/ASMmusaffar/Sparkling-Handwritten-Digits-Recognizer.git'));
+assert.match(html, /class="project project-medicare/);
+assert.match(html, /Concept Artwork showing a phone/);
+assert.ok(html.includes('https://github.com/RifkyNazar/medicare-appointment-app'));
 console.log('PASS: page, sections, metadata, CV path, supplied repositories, safe external links');
 
 async function chat(body, { status = 200, headers = {}, raw = false } = {}) {
@@ -40,6 +43,11 @@ const topics = [
   ['Does Rifky have AI and computer vision experience?', /foundational machine learning knowledge/],
   ['What desktop applications has Rifky developed?', /Personal Finance & Schedule Management System/],
   ['Does Rifky have mobile development experience?', /Android development experience.*Water Logger/],
+  ['What is MediCare?', /MediCare.*native android application.*medical specialty categories/i],
+  ['What healthcare applications has Rifky developed?', /MediCare/],
+  ['What Android projects has Rifky worked on?', /Water Logger.*MediCare/],
+  ['What technologies does MediCare use?', /Java, Android SDK, XML, Firebase Realtime Database, MVVM, Git/],
+  ['What is the purpose of MediCare?', /designed to connect patients with healthcare professionals and simplify appointment booking/],
   ['LinkedIn', /mohamed-rifky-00a8352a9/], ['plant analysis', /plant-height/],
   ['What is the capital of France?', /only knows information included/],
 ];

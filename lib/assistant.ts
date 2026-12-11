@@ -1,6 +1,6 @@
 ﻿import { certifications, education, profile, projects, skills, jwsFeatures } from '@/data/portfolio';
 
-import { financeProject } from '@/data/portfolio';
+import { financeProject, medicareProject } from '@/data/portfolio';
 
 export const suggestions = [
   'Tell me about Rifky', 'Show me his best projects', 'What technologies does he use?',
@@ -13,11 +13,15 @@ export const welcome = "Hi! I'm Rifky's portfolio assistant. Ask me about his pr
 // Deterministic portfolio-grounded responses, shared by fallback and server route.
 export function getLocalResponse(question: string): string {
   const q = question.toLowerCase().replace(/[^a-z0-9\s]/g, ' ');
+  if (/\b(?:medicare|medi care|healthcare|health care|medical|doctor appointments?)\b/.test(q)) {
+    return `${medicareProject.title} is Rifky's ${medicareProject.type.toLowerCase()}. ${medicareProject.description} ${medicareProject.outcome}\n\nTechnology stack: ${medicareProject.technologies.join(', ')}. Repository: ${medicareProject.url}`;
+  }
   const professionalSummary = `Mohammed Rifky is a ${profile.role} based in ${profile.location}. Full-stack web development is a core strength, demonstrated by Janaza Welfare Society. His projects also include Android and C++/Qt desktop applications, along with university work in AI-assisted applications, computer vision, and image processing.`;
   if (/\b(?:intern\w*|hire|hiring|consider|recruit\w*)\b/.test(q)) return `Rifky brings a practical full-stack foundation and project experience across web, Android, desktop, and intelligent applications. JWS demonstrates role-based workflows, validation, and privacy-conscious development. ${education.status} for his ${education.degree}.`;
   if (/jws|janaza|welfare/.test(q)) return `${projects[0].solution} His role is Full-Stack Web Developer. Core functionality includes ${jwsFeatures.join(', ')}. Repository: ${projects[0].url}`;
   if (/tata|draw|color|colour|artistic/.test(q)) return `${projects[1].solution} This is a final-year university web application using ${projects[1].technologies.join(', ')}. Individual responsibilities are not detailed in this portfolio. Repository: ${projects[1].url}`;
-  if (/water|hydrat|android|\bmobile\b/.test(q)) return `Rifky has Android development experience through ${projects[2].title}. ${projects[2].solution} It uses SQLite and CRUD operations to maintain local intake records. Repository: ${projects[2].url}`;
+  if (/water|hydrat/.test(q)) return `Rifky has Android development experience through ${projects[2].title}. ${projects[2].solution} It uses SQLite and CRUD operations to maintain local intake records. Repository: ${projects[2].url}`;
+  if (/\b(?:android|mobile)\b/.test(q)) return `Rifky has Android development experience through ${projects[2].title} and ${medicareProject.title}. ${projects[2].solution} ${medicareProject.solution} ${medicareProject.outcome}`;
   if (/spark|digit|handwrit/.test(q)) return `${projects[3].solution} It explores image processing and classification as a university group project. Repository: ${projects[3].url}`;
   if (/plant|leaf|leaves/.test(q)) return `${projects[4].solution} It is a university group project. No repository URL has been supplied.`;
   if (/\b(?:finance|financial|budget\w*|desktop|qt|schedule management|qmake|mingw)\b/.test(q) || /\bc\s*\+\+/i.test(question)) {
