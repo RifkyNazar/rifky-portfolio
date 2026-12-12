@@ -13,7 +13,18 @@ export const education = {
 } as const;
 export const focus = ['Full-stack web development', 'AI-assisted applications', 'Computer vision', 'Image processing', 'Android development', 'Desktop development', 'Machine learning fundamentals'];
 export const navigation = ['Home', 'About', 'Experience', 'Projects', 'Skills', 'Contact'] as const;
+export const projectCategories = [
+  { id: 'ai', label: 'AI & Computer Vision' },
+  { id: 'mobile', label: 'Mobile Development' },
+  { id: 'web', label: 'Web Development' },
+  { id: 'desktop', label: 'Desktop Development' },
+] as const;
+
+export type ProjectCategory = typeof projectCategories[number]['id'];
+export type ProjectFilter = 'all' | ProjectCategory;
+
 export type Project = {
+  categoryId: ProjectCategory;
   title: string; subtitle: string; category: string; problem: string; solution: string;
   contribution: string; outcome: string; technologies: string[]; url?: string;
   visual: 'jws' | 'drawing' | 'water' | 'digits' | 'plant' | 'finance' | 'medicare';
@@ -47,7 +58,7 @@ export const financeProject = {
     'Local File-Based Data Storage',
     'Personalized User Records',
   ],
-  visual: 'finance',
+  categoryId: 'desktop', visual: 'finance',
 } satisfies Project;
 
 export const medicareProject = {
@@ -73,7 +84,7 @@ export const medicareProject = {
     'Role-Based Access Management',
   ],
   url: 'https://github.com/RifkyNazar/medicare-appointment-app',
-  visual: 'medicare',
+  categoryId: 'mobile', visual: 'medicare',
 } satisfies Project;
 
 export const projects: Project[] = [
@@ -84,7 +95,7 @@ export const projects: Project[] = [
     contribution: 'Full-stack web development across service requests, role-based workflows, server-side validation and privacy controls.',
     outcome: 'A connected application bringing public service requests and internal operational workflows into one place.',
     technologies: ['Role-based access', 'Database-backed workflows', 'SMTP email', 'PDF confirmations', 'Server-side validation'],
-    url: 'https://github.com/RifkyNazar/janaza-welfare-society.git', visual: 'jws',
+    url: 'https://github.com/RifkyNazar/janaza-welfare-society.git', categoryId: 'web', visual: 'jws',
     media: { layout: 'desktop', images: [
       { src: '/images/projects/janaza/main.png', label: 'Main interface', alt: 'Janaza Welfare Society main interface' },
       { src: '/images/projects/janaza/workflow.png', label: 'Request workflow', alt: 'Janaza Welfare Society request workflow' },
@@ -97,7 +108,7 @@ export const projects: Project[] = [
     contribution: 'University project participation in an AI-assisted drawing and coloring application. Specific individual responsibilities are not documented in this portfolio.',
     outcome: 'An exploration of intelligent image processing within an authenticated web experience.',
     technologies: ['React', 'Node.js', 'Express.js', 'MySQL', 'JWT authentication', 'AI-assisted image processing'],
-    url: 'https://github.com/ridhurshan/tata-vision.git', visual: 'drawing',
+    url: 'https://github.com/ridhurshan/tata-vision.git', categoryId: 'ai', visual: 'drawing',
     media: { layout: 'pipeline', images: ['Reference', 'Basic Shapes', 'Curves', 'Shading', 'Coloring'].map(label => ({ src: `/images/projects/tata-vision/${label.toLowerCase().replaceAll(' ', '-')}.png`, label, alt: `Drawing assistant: ${label.toLowerCase()} stage` })) },
   },
   {
@@ -106,7 +117,7 @@ export const projects: Project[] = [
     solution: 'An Android application for recording daily water intake and viewing hydration progress.',
     contribution: 'Android application development using SQLite and CRUD operations.',
     outcome: 'A daily hydration tracker with locally stored intake records.', technologies: ['Android', 'SQLite', 'CRUD operations'],
-    url: 'https://github.com/RifkyNazar/Daily-Water-Intake-Logger.git', visual: 'water',
+    url: 'https://github.com/RifkyNazar/Daily-Water-Intake-Logger.git', categoryId: 'mobile', visual: 'water',
     media: { layout: 'mobile', images: ['Home', 'Add Water', 'Statistics'].map(label => ({ src: `/images/projects/water-logger/${label.toLowerCase().replaceAll(' ', '-')}.png`, label, alt: `Water Logger ${label.toLowerCase()} screen` })) },
   },
   {
@@ -115,7 +126,7 @@ export const projects: Project[] = [
     solution: 'A university group project focused on recognizing handwritten digits from 0–9.',
     contribution: 'Participation in a machine-learning group project exploring image processing and digit classification.',
     outcome: 'A practical exploration of handwritten digit recognition.', technologies: ['Machine learning', 'Image processing', 'Classification'],
-    url: 'https://github.com/ASMmusaffar/Sparkling-Handwritten-Digits-Recognizer.git', visual: 'digits',
+    url: 'https://github.com/ASMmusaffar/Sparkling-Handwritten-Digits-Recognizer.git', categoryId: 'ai', visual: 'digits',
     media: { layout: 'comparison', images: ['Input', 'Result', 'Model'].map(label => ({ src: `/images/projects/digit-recognizer/${label.toLowerCase()}.png`, label, alt: `Handwritten digit recognizer ${label.toLowerCase()}` })) },
   },
   {
@@ -123,7 +134,7 @@ export const projects: Project[] = [
     problem: 'Plant characteristics require careful measurement and interpretation of visual information.',
     solution: 'Image analysis exploring leaf counting, leaf area, plant-height estimation, image dimensions and plant-health indicators.',
     contribution: 'University group project work exploring edge detection and plant-image analysis.',
-    outcome: 'An exploration of computer vision for observing plant characteristics.', technologies: ['Computer Vision', 'Edge detection', 'Image dimensions', 'Image analysis'], visual: 'plant',
+    outcome: 'An exploration of computer vision for observing plant characteristics.', technologies: ['Computer Vision', 'Edge detection', 'Image dimensions', 'Image analysis'], categoryId: 'ai', visual: 'plant',
   },
   financeProject,
   medicareProject,
@@ -153,3 +164,10 @@ export const jwsFeatures = [
   'PDF confirmations', 'SMTP email notifications', 'Server-side validation',
   'Privacy controls for requester information, GPS, uploads, receipts and internal records',
 ];
+
+export function projectsFor(filter: ProjectFilter) {
+  return filter === 'all' ? projects : projects.filter(project => project.categoryId === filter);
+}
+
+export const projectFilters = [{ id: 'all', label: 'All Projects' } as const, ...projectCategories]
+  .map(option => ({ ...option, count: projectsFor(option.id).length }));

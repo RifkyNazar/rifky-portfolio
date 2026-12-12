@@ -1,4 +1,4 @@
-﻿import { certifications, education, profile, projects, skills, jwsFeatures } from '@/data/portfolio';
+﻿import { certifications, education, profile, projects, projectFilters, projectsFor, skills, jwsFeatures } from '@/data/portfolio';
 
 import { financeProject, medicareProject } from '@/data/portfolio';
 
@@ -13,6 +13,9 @@ export const welcome = "Hi! I'm Rifky's portfolio assistant. Ask me about his pr
 // Deterministic portfolio-grounded responses, shared by fallback and server route.
 export function getLocalResponse(question: string): string {
   const q = question.toLowerCase().replace(/[^a-z0-9\s]/g, ' ');
+  if (/categor/.test(q) && /count|many|number|breakdown|each|by|list/.test(q)) {
+    return projectFilters.map(({ label, count }) => label + ' (' + count + ')').join(', ') + '.';
+  }
   if (/\b(?:medicare|medi care|healthcare|health care|medical|doctor appointments?)\b/.test(q)) {
     return `${medicareProject.title} is Rifky's ${medicareProject.type.toLowerCase()}. ${medicareProject.description} ${medicareProject.outcome}\n\nTechnology stack: ${medicareProject.technologies.join(', ')}. Repository: ${medicareProject.url}`;
   }
@@ -21,11 +24,22 @@ export function getLocalResponse(question: string): string {
   if (/jws|janaza|welfare/.test(q)) return `${projects[0].solution} His role is Full-Stack Web Developer. Core functionality includes ${jwsFeatures.join(', ')}. Repository: ${projects[0].url}`;
   if (/tata|draw|color|colour|artistic/.test(q)) return `${projects[1].solution} This is a final-year university web application using ${projects[1].technologies.join(', ')}. Individual responsibilities are not detailed in this portfolio. Repository: ${projects[1].url}`;
   if (/water|hydrat/.test(q)) return `Rifky has Android development experience through ${projects[2].title}. ${projects[2].solution} It uses SQLite and CRUD operations to maintain local intake records. Repository: ${projects[2].url}`;
-  if (/\b(?:android|mobile)\b/.test(q)) return `Rifky has Android development experience through ${projects[2].title} and ${medicareProject.title}. ${projects[2].solution} ${medicareProject.solution} ${medicareProject.outcome}`;
+  if (/\b(?:android|mobile)\b/.test(q)) {
+    return "Rifky has Android development experience through " + projectsFor('mobile').map(p => p.title).join(' and ') + '. ' +
+      projectsFor('mobile').map(p => p.solution).join(' ') + ' ' + medicareProject.outcome;
+  }
   if (/spark|digit|handwrit/.test(q)) return `${projects[3].solution} It explores image processing and classification as a university group project. Repository: ${projects[3].url}`;
   if (/plant|leaf|leaves/.test(q)) return `${projects[4].solution} It is a university group project. No repository URL has been supplied.`;
+  if (/\bdesktop\b/.test(q) && /app|project|experience/.test(q)) {
+    return 'His desktop development experience includes ' + projectsFor('desktop').map(p => p.title + ' - ' + p.solution).join('\n');
+  }
   if (/\b(?:finance|financial|budget\w*|desktop|qt|schedule management|qmake|mingw)\b/.test(q) || /\bc\s*\+\+/i.test(question)) {
     return `Rifky developed the ${financeProject.title}, a ${financeProject.subtitle}. ${financeProject.description}\n\nKey features: ${financeProject.features.join(', ')}.\n\nTechnology stack: ${financeProject.technologies.join(', ')}. ${financeProject.contribution}`;
+  }
+  if (/projects?|applications?|\bapps?\b|development|work/.test(q)) {
+    const category = /\bai\b|computer vision|machine learning/.test(q) ? 'ai'
+      : /\bweb\b/.test(q) ? 'web' : null;
+    if (category) return projectsFor(category).map(p => p.title + ' - ' + p.solution).join('\n');
   }
   if (/certif|course|credential/.test(q)) return `His certifications include ${certifications.map(([title, issuer]) => `${title} (${issuer})`).join('; ')}.`;
   if (/education|university|degree|graduat|faculty|study|studies/.test(q)) return `${education.status}. Rifky studied Information Technology at ${education.university}, ${education.faculty}, in the ${education.degree} program.`;

@@ -1,5 +1,8 @@
+import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
+const layout = await readFile(new URL('../app/layout.tsx', import.meta.url), 'utf8');
+assert.equal(layout.match(/<Analytics\b/g)?.length, 1);
 const base = process.argv[2] || 'http://127.0.0.1:3000';
 const homepage = await fetch(base);
 assert.equal(homepage.status, 200);
@@ -56,6 +59,13 @@ for (const [question, expected] of topics) {
   assert.equal(data.mode, 'local');
   assert.match(data.answer, expected, question);
 }
+for (const [question, expected] of [
+  ['What AI projects has Rifky developed?', /AI-Guided Drawing.*Sparkling.*Plant Analysis/s],
+  ['What web applications has Rifky developed?', /Janaza Welfare Society/],
+  ['Does Rifky have desktop application development experience?', /Personal Finance & Schedule Management System/],
+  ['How many projects are in each category?', /All Projects .7.*AI & Computer Vision .3.*Mobile Development .2.*Web Development .1.*Desktop Development .1/],
+]) assert.match((await chat({ question })).answer, expected, question);
+console.log('PASS: category responses and single Analytics component');
 await chat({ question: '' }, { status: 400 });
 await chat({ question: 'x'.repeat(1001) }, { status: 400 });
 await chat({ question: 42 }, { status: 400 });
